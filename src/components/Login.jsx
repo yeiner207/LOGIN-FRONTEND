@@ -7,20 +7,32 @@ export default function Login({ goRegister }) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [message, setMessage] = useState("");
+    const [success, setSuccess] = useState(false);  // Para mostrar el chulo verde
 
     const handleLogin = async (e) => {
         e.preventDefault();
 
         try {
-            const response = await axios.post(API_URL + "/api/v1/auth/Login", {
+            const response = await axios.post(API_URL + "/api/v1/auth/login", {
                 email,
                 password,
             });
 
+            // Mostrar mensaje
             setMessage(`Usuario logueado, el token generado es ${response.data.token}`);
+
+            // Activar animación del chulo
+            setSuccess(true);
+
+            // Ocultar animación después de 2 segundos
+            setTimeout(() => setSuccess(false), 2000);
+
         } catch (error) {
+            setSuccess(false); // Asegurar que no aparezca el chulo en caso de error
+
             setMessage(
-                `Error al hacer proceso de login, error: ${error.response?.data?.error || "Error desconocido"
+                `Error al hacer proceso de login, error: ${
+                    error.response?.data?.message || "Error desconocido"
                 }`
             );
         }
@@ -67,12 +79,21 @@ export default function Login({ goRegister }) {
                     Crear cuenta
                 </button>
 
+                {/* Mensaje de error o éxito */}
                 {message && (
-  <div className="mt-4 bg-gray-100 p-3 rounded text-sm text-gray-700 break-words">
-    {message}
-  </div>
-)}
+                    <div className="mt-4 bg-gray-100 p-3 rounded text-sm text-gray-700 break-words">
+                        {message}
+                    </div>
+                )}
 
+                {/* ANIMACIÓN DEL CHULO VERDE */}
+                {success && (
+                    <div className="flex justify-center mt-4">
+                        <div className="text-green-600 text-6xl animate-bounce">
+                            ✔
+                        </div>
+                    </div>
+                )}
             </form>
         </div>
     );

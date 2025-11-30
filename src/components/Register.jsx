@@ -26,9 +26,10 @@ export default function Register({ goLogin }) {
             );
         } catch (error) {
             setMessage(
-                `Error al hacer proceso de registro de nuevo usuario, error: ${error.response?.data?.error || "Error desconocido"
+                `Error al hacer proceso de login, error: ${error.response?.data?.message || "Error desconocido"
                 }`
             );
+
         }
     };
 
@@ -92,10 +93,10 @@ export default function Register({ goLogin }) {
                 </button>
 
                 {message && (
-  <div className="mt-4 bg-gray-100 p-3 rounded text-sm text-gray-700 break-words">
-    {message}
-  </div>
-)}
+                    <div className="mt-4 bg-gray-100 p-3 rounded text-sm text-gray-700 break-words">
+                        {message}
+                    </div>
+                )}
 
             </form>
         </div>
